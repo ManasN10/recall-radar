@@ -100,7 +100,7 @@ These are estimates made before building. They leave out pauses for usage limits
 
 ## 9. Decisions open to the owner
 
-- **Azure for Students.** Default: use it. It needs a UVA email check and gives $100 for 12 months. Sign up at M5.
+- **Azure for Students.** Default: use it. It needs a university email and gives $100 for 12 months. Version 1.0.0 is published first, and the README counts the job's days once it is deployed.
 
 ## 10. Later versions
 

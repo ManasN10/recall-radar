@@ -13,7 +13,7 @@ the command shown.
 | AC4 | Passed. Every method with and without open investigations | `results/test.json` |
 | AC5 | Passed. Three cases, one a miss | `docs/cases.md`, `results/cases.json` |
 | AC6 | Not started. 0 of 14 days. Needs an Azure subscription | |
-| AC7 | Every text maps to one group and 0% is unknown to the map. But 5.5% of complaint rows are ones NHTSA itself files as "unknown or other". Counting those, the 2% limit is missed. The owner's review of the map is open | `results/map_coverage.json` |
+| AC7 | Every text maps to one group and 0% is unknown to the map. But 5.5% of complaint rows are ones NHTSA itself files as "unknown or other". Counting those, the 2% limit is missed. The owner reviewed the map on December 28, 2026 | `results/map_coverage.json` |
 
 The database load was also run against SQL Server 2022 in a container, twice with the same files:
 the second run added and changed nothing (`tests/test_azure.py`).

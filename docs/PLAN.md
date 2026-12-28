@@ -11,5 +11,6 @@ Resume at the first unchecked item. Raw files, warehouse and panel live in `data
 - [ ] M5 Azure: Functions, Blob, SQL, Bicep (deploy needs the owner's sign-in)
 - [ ] M6 Publish: README, release check, tag
 
-Open: M5 deploy, the owner's map review, and the tag. Everything else is committed.
+Open: M5, the Azure deployment, and its 14 daily runs. The owner reviewed the map and results on
+December 28.
 Times (UTC, December 28): started 01:41, test run committed 02:02, code complete 02:05.
