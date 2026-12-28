@@ -1,6 +1,7 @@
 # Results
 
-All runs: December 28, 2026, on NHTSA files dated December 27, 2026. Evidence files are written by
+All runs: December 28, 2026, on NHTSA files dated December 27, 2026.
+The test run is commit `47cc9d0`; its frozen settings are in `04ce8e6`. Evidence files are written by
 the command shown.
 
 | ID | Status | Evidence |

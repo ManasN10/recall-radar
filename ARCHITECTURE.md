@@ -48,7 +48,7 @@ Every repo also has `README.md`, `SPEC.md`, `ARCHITECTURE.md`, `Makefile`, `.env
 | Source or service | Access | Limits and traps |
 |---|---|---|
 | NHTSA complaints file | Public zip, tab-delimited, updated daily. No key | No header row; the layout file defines fields. One complaint repeats per component. Text can contain stray quotes, so turn quoting off |
-| NHTSA recalls file | Same | One row per campaign, vehicle and component |
+| NHTSA recalls files | Same | Two files, before and after 2010. One row per campaign, vehicle and component |
 | NHTSA investigations file | Same | Open and close dates by vehicle and component |
 | Azure for Students | Human sign-up with a university email | $100 for 12 months, renewable while enrolled full time. No card needed |
 
