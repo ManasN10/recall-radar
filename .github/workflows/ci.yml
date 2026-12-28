@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TEST_SQL_SERVER: "Driver={ODBC Driver 18 for SQL Server};Server=localhost,1433;Database=tempdb;UID=sa;PWD=Local-test-1;TrustServerCertificate=yes"
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Local-test-1
+        ports: ["1433:1433"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the SQL Server driver if the image lacks it
+        run: odbcinst -q -d | grep -q "ODBC Driver 18" || (sudo apt-get update && sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18)
+      - run: uv sync --frozen --group azure
+      - run: uv run --frozen --group azure make verify

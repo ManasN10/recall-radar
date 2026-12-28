@@ -1,0 +1,10 @@
+{
+  "recalls_2010_2025": 12928,
+  "with_an_earlier_complaint": 3594,
+  "with_10_or_more": 1215,
+  "vehicle_component_pairs_with_10_or_more": 5366,
+  "needed": 300,
+  "go": true,
+  "known_recall": "10V073000, Chevrolet Cobalt power steering, March 2010",
+  "known_recall_earlier_complaints": 1868
+}

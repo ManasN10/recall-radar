@@ -1,0 +1,375 @@
+[
+  {
+    "method": "threshold",
+    "features": "with_investigations",
+    "params": {
+      "bonus": 0.0
+    },
+    "alerts": 900,
+    "correct": 33,
+    "precision": 0.03666666666666667,
+    "false_alarms_per_correct": 26.272727272727273,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 33,
+    "recall": 0.034518828451882845,
+    "median_warning_days": 83.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "threshold",
+    "features": "with_investigations",
+    "params": {
+      "bonus": 1.0
+    },
+    "alerts": 900,
+    "correct": 34,
+    "precision": 0.03777777777777778,
+    "false_alarms_per_correct": 25.470588235294116,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 34,
+    "recall": 0.03556485355648536,
+    "median_warning_days": 56.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "threshold",
+    "features": "with_investigations",
+    "params": {
+      "bonus": 2.0
+    },
+    "alerts": 900,
+    "correct": 38,
+    "precision": 0.042222222222222223,
+    "false_alarms_per_correct": 22.68421052631579,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 38,
+    "recall": 0.0397489539748954,
+    "median_warning_days": 52.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "threshold",
+    "features": "with_investigations",
+    "params": {
+      "bonus": 4.0
+    },
+    "alerts": 900,
+    "correct": 37,
+    "precision": 0.04111111111111111,
+    "false_alarms_per_correct": 23.324324324324323,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 37,
+    "recall": 0.038702928870292884,
+    "median_warning_days": 44.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "threshold",
+    "features": "with_investigations",
+    "params": {
+      "bonus": 8.0
+    },
+    "alerts": 900,
+    "correct": 34,
+    "precision": 0.03777777777777778,
+    "false_alarms_per_correct": 25.470588235294116,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 34,
+    "recall": 0.03556485355648536,
+    "median_warning_days": 44.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "threshold",
+    "features": "with_investigations",
+    "params": {
+      "bonus": 1000.0
+    },
+    "alerts": 900,
+    "correct": 34,
+    "precision": 0.03777777777777778,
+    "false_alarms_per_correct": 25.470588235294116,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 34,
+    "recall": 0.03556485355648536,
+    "median_warning_days": 43.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "threshold",
+    "features": "without_investigations",
+    "params": {
+      "bonus": 0.0
+    },
+    "alerts": 900,
+    "correct": 33,
+    "precision": 0.03666666666666667,
+    "false_alarms_per_correct": 26.272727272727273,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 33,
+    "recall": 0.034518828451882845,
+    "median_warning_days": 83.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 0.4
+  },
+  {
+    "method": "logistic",
+    "features": "with_investigations",
+    "params": {
+      "alpha": 1000.0
+    },
+    "alerts": 900,
+    "correct": 37,
+    "precision": 0.04111111111111111,
+    "false_alarms_per_correct": 23.324324324324323,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 37,
+    "recall": 0.038702928870292884,
+    "median_warning_days": 54.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 5.3
+  },
+  {
+    "method": "logistic",
+    "features": "with_investigations",
+    "params": {
+      "alpha": 10.0
+    },
+    "alerts": 900,
+    "correct": 34,
+    "precision": 0.03777777777777778,
+    "false_alarms_per_correct": 25.470588235294116,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 34,
+    "recall": 0.03556485355648536,
+    "median_warning_days": 74.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 7.1
+  },
+  {
+    "method": "logistic",
+    "features": "with_investigations",
+    "params": {
+      "alpha": 0.1
+    },
+    "alerts": 900,
+    "correct": 34,
+    "precision": 0.03777777777777778,
+    "false_alarms_per_correct": 25.470588235294116,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 34,
+    "recall": 0.03556485355648536,
+    "median_warning_days": 74.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 6.3
+  },
+  {
+    "method": "logistic",
+    "features": "without_investigations",
+    "params": {
+      "alpha": 1000.0
+    },
+    "alerts": 900,
+    "correct": 49,
+    "precision": 0.05444444444444444,
+    "false_alarms_per_correct": 17.367346938775512,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 49,
+    "recall": 0.051255230125523014,
+    "median_warning_days": 73.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 5.6
+  },
+  {
+    "method": "logistic",
+    "features": "without_investigations",
+    "params": {
+      "alpha": 10.0
+    },
+    "alerts": 900,
+    "correct": 44,
+    "precision": 0.04888888888888889,
+    "false_alarms_per_correct": 19.454545454545453,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 44,
+    "recall": 0.04602510460251046,
+    "median_warning_days": 73.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 5.1
+  },
+  {
+    "method": "logistic",
+    "features": "without_investigations",
+    "params": {
+      "alpha": 0.1
+    },
+    "alerts": 900,
+    "correct": 44,
+    "precision": 0.04888888888888889,
+    "false_alarms_per_correct": 19.454545454545453,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 44,
+    "recall": 0.04602510460251046,
+    "median_warning_days": 73.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 4.6
+  },
+  {
+    "method": "boosting",
+    "features": "with_investigations",
+    "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 500,
+      "rounds": 150
+    },
+    "alerts": 900,
+    "correct": 32,
+    "precision": 0.035555555555555556,
+    "false_alarms_per_correct": 27.125,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 32,
+    "recall": 0.03347280334728033,
+    "median_warning_days": 75.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 8.8
+  },
+  {
+    "method": "boosting",
+    "features": "with_investigations",
+    "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 500,
+      "rounds": 400
+    },
+    "alerts": 900,
+    "correct": 36,
+    "precision": 0.04,
+    "false_alarms_per_correct": 24.0,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 36,
+    "recall": 0.03765690376569038,
+    "median_warning_days": 70.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 56.6
+  },
+  {
+    "method": "boosting",
+    "features": "with_investigations",
+    "params": {
+      "num_leaves": 63,
+      "min_data_in_leaf": 500,
+      "rounds": 150
+    },
+    "alerts": 900,
+    "correct": 38,
+    "precision": 0.042222222222222223,
+    "false_alarms_per_correct": 22.68421052631579,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 38,
+    "recall": 0.0397489539748954,
+    "median_warning_days": 72.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 123.5
+  },
+  {
+    "method": "boosting",
+    "features": "with_investigations",
+    "params": {
+      "num_leaves": 63,
+      "min_data_in_leaf": 500,
+      "rounds": 400
+    },
+    "alerts": 900,
+    "correct": 35,
+    "precision": 0.03888888888888889,
+    "false_alarms_per_correct": 24.714285714285715,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 35,
+    "recall": 0.036610878661087864,
+    "median_warning_days": 75.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 26.9
+  },
+  {
+    "method": "boosting",
+    "features": "without_investigations",
+    "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 500,
+      "rounds": 150
+    },
+    "alerts": 900,
+    "correct": 54,
+    "precision": 0.06,
+    "false_alarms_per_correct": 15.666666666666666,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 54,
+    "recall": 0.056485355648535567,
+    "median_warning_days": 65.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 8.2
+  },
+  {
+    "method": "boosting",
+    "features": "without_investigations",
+    "params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 500,
+      "rounds": 400
+    },
+    "alerts": 900,
+    "correct": 58,
+    "precision": 0.06444444444444444,
+    "false_alarms_per_correct": 14.517241379310345,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 58,
+    "recall": 0.060669456066945605,
+    "median_warning_days": 69.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 19.2
+  },
+  {
+    "method": "boosting",
+    "features": "without_investigations",
+    "params": {
+      "num_leaves": 63,
+      "min_data_in_leaf": 500,
+      "rounds": 150
+    },
+    "alerts": 900,
+    "correct": 56,
+    "precision": 0.06222222222222222,
+    "false_alarms_per_correct": 15.071428571428571,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 56,
+    "recall": 0.058577405857740586,
+    "median_warning_days": 62.5,
+    "base_rate": 0.001496764482767593,
+    "seconds": 13.5
+  },
+  {
+    "method": "boosting",
+    "features": "without_investigations",
+    "params": {
+      "num_leaves": 63,
+      "min_data_in_leaf": 500,
+      "rounds": 400
+    },
+    "alerts": 900,
+    "correct": 51,
+    "precision": 0.056666666666666664,
+    "false_alarms_per_correct": 16.647058823529413,
+    "recalled_pairs": 956,
+    "recalled_pairs_caught": 51,
+    "recall": 0.053347280334728034,
+    "median_warning_days": 68.0,
+    "base_rate": 0.001496764482767593,
+    "seconds": 34.9
+  }
+]

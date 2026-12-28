@@ -1,0 +1,6 @@
+azure-functions
+azure-identity
+azure-storage-blob
+pyodbc
+pandas==3.1.2
+duckdb==2.0.1

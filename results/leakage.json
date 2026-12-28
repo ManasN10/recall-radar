@@ -1,0 +1,127 @@
+{
+  "months": 24,
+  "seed": 7,
+  "checks": [
+    {
+      "as_of": "2010-11-01",
+      "rows": 85598,
+      "differences": 0
+    },
+    {
+      "as_of": "2011-02-01",
+      "rows": 86723,
+      "differences": 0
+    },
+    {
+      "as_of": "2011-04-01",
+      "rows": 87351,
+      "differences": 0
+    },
+    {
+      "as_of": "2011-05-01",
+      "rows": 87622,
+      "differences": 0
+    },
+    {
+      "as_of": "2011-07-01",
+      "rows": 88329,
+      "differences": 0
+    },
+    {
+      "as_of": "2011-08-01",
+      "rows": 88618,
+      "differences": 0
+    },
+    {
+      "as_of": "2011-12-01",
+      "rows": 90171,
+      "differences": 0
+    },
+    {
+      "as_of": "2012-01-01",
+      "rows": 90589,
+      "differences": 0
+    },
+    {
+      "as_of": "2012-02-01",
+      "rows": 90960,
+      "differences": 0
+    },
+    {
+      "as_of": "2013-04-01",
+      "rows": 96016,
+      "differences": 0
+    },
+    {
+      "as_of": "2014-08-01",
+      "rows": 102965,
+      "differences": 0
+    },
+    {
+      "as_of": "2015-03-01",
+      "rows": 106492,
+      "differences": 0
+    },
+    {
+      "as_of": "2016-12-01",
+      "rows": 114085,
+      "differences": 0
+    },
+    {
+      "as_of": "2017-11-01",
+      "rows": 118127,
+      "differences": 0
+    },
+    {
+      "as_of": "2018-07-01",
+      "rows": 121232,
+      "differences": 0
+    },
+    {
+      "as_of": "2019-01-01",
+      "rows": 123620,
+      "differences": 0
+    },
+    {
+      "as_of": "2019-02-01",
+      "rows": 123962,
+      "differences": 0
+    },
+    {
+      "as_of": "2019-05-01",
+      "rows": 125172,
+      "differences": 0
+    },
+    {
+      "as_of": "2020-11-01",
+      "rows": 131038,
+      "differences": 0
+    },
+    {
+      "as_of": "2021-07-01",
+      "rows": 133775,
+      "differences": 0
+    },
+    {
+      "as_of": "2021-11-01",
+      "rows": 135041,
+      "differences": 0
+    },
+    {
+      "as_of": "2022-02-01",
+      "rows": 135873,
+      "differences": 0
+    },
+    {
+      "as_of": "2022-07-01",
+      "rows": 137445,
+      "differences": 0
+    },
+    {
+      "as_of": "2023-12-01",
+      "rows": 143850,
+      "differences": 0
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,11 @@
+{
+  "rows": 22705340,
+  "rows_before_a_recall": 44387,
+  "vehicles": 31202,
+  "vehicle_component_pairs": 180443,
+  "component_groups": 22,
+  "first_as_of": "2010-02-01",
+  "last_as_of": "2026-01-01",
+  "complaints_through": "2026-12-23",
+  "seconds": 34
+}
