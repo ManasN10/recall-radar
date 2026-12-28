@@ -1,0 +1,60 @@
+{
+  "recalls_in_window": 2195,
+  "recalls_in_reach": 476,
+  "methods": {
+    "boosting/with_investigations": {
+      "recalls_caught": 53,
+      "largest_recall": "25V274000",
+      "largest_recall_alerts": 27,
+      "precision_95_by_make_and_component": [
+        0.05355753140657008,
+        0.13132315575659112
+      ]
+    },
+    "boosting/without_investigations": {
+      "recalls_caught": 65,
+      "largest_recall": "24V720000",
+      "largest_recall_alerts": 3,
+      "precision_95_by_make_and_component": [
+        0.04606791626604239,
+        0.08981004985824617
+      ]
+    },
+    "logistic/with_investigations": {
+      "recalls_caught": 47,
+      "largest_recall": "25V274000",
+      "largest_recall_alerts": 32,
+      "precision_95_by_make_and_component": [
+        0.06045534736240914,
+        0.15115453447924435
+      ]
+    },
+    "logistic/without_investigations": {
+      "recalls_caught": 56,
+      "largest_recall": "25V274000",
+      "largest_recall_alerts": 16,
+      "precision_95_by_make_and_component": [
+        0.051008682221731015,
+        0.1096704846713343
+      ]
+    },
+    "threshold/with_investigations": {
+      "recalls_caught": 48,
+      "largest_recall": "25V274000",
+      "largest_recall_alerts": 31,
+      "precision_95_by_make_and_component": [
+        0.045622485113611985,
+        0.11625092240244235
+      ]
+    },
+    "threshold/without_investigations": {
+      "recalls_caught": 45,
+      "largest_recall": "25V274000",
+      "largest_recall_alerts": 28,
+      "precision_95_by_make_and_component": [
+        0.04251447812108706,
+        0.10616091255907527
+      ]
+    }
+  }
+}

@@ -33,3 +33,9 @@ def test_new_rows_are_added(tmp_path):
     frame = read_table(FIXTURES / "complaints.txt", COMPLAINTS, read_map()).head(2)
     new = pd.concat([frame, frame.assign(cmplid=[1, 2])])
     assert merge(connection, "complaint", new) == {"new": 2, "changed": 0}
+
+
+def test_reopened_warehouse_loads_again(tmp_path):
+    sample_warehouse(tmp_path / "w.duckdb").close()
+    connection = sample_warehouse(tmp_path / "w.duckdb")
+    assert one(connection, "SELECT count(*) FROM complaint")[0] > 1900

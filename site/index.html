@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Radar</title>
+<style>
+:root { color-scheme: light; --bg:#fff; --text:#191919; --soft:#666; --line:#e3e3e3; --s1:#257de0; --s2:#f47230; --wash:#f5f6f8; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg:#191919; --text:#efefef; --soft:#9c9c9c; --line:#383838; --s1:#338ced; --s2:#e76624; --wash:#232323; }
+}
+* { box-sizing: border-box; }
+body { margin:0 auto; max-width:820px; padding:40px 16px 64px; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, sans-serif; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 8px; } h2 { font-size:21px; margin:44px 0 6px; } h3 { font-size:16px; margin:26px 0 2px; }
+p { margin:6px 0 12px; max-width:68ch; } .soft { color:var(--soft); font-size:14px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:22px 0; }
+.tile { background:var(--wash); border-radius:8px; padding:14px 16px; } .tile b { display:block; font-size:28px; line-height:1.25; } .tile span { font-size:14px; color:var(--soft); }
+svg { display:block; width:100%; min-width:620px; height:auto; } #precision, .plot { overflow-x:auto; } svg text { fill:var(--soft); font-size:12px; } svg text.name { fill:var(--text); font-size:13px; }
+.key { display:flex; flex-wrap:wrap; gap:16px; font-size:14px; margin:8px 0; } .key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+.wrap { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:14px; } th,td { text-align:left; padding:6px 10px 6px 0; border-bottom:1px solid var(--line); } th { color:var(--soft); font-weight:500; } .n { text-align:right; font-variant-numeric:tabular-nums; }
+label { font-size:14px; margin-right:14px; } select { font:inherit; padding:4px 6px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; max-width:100%; }
+#tip { position:fixed; pointer-events:none; background:var(--text); color:var(--bg); font-size:13px; padding:5px 8px; border-radius:6px; display:none; max-width:260px; z-index:2; }
+</style>
+</head>
+<body>
+<h1>Can driver complaints predict a safety recall?</h1>
+<p id="answer"></p>
+<div class="tiles" id="tiles"></div>
+
+<h2>How often an alert came before a recall</h2>
+<p>Each month from 2024 to 2025, every method listed the 50 vehicle and part pairs it ranked highest. A pair on the list in the last six months was passed over. An alert is correct if a recall of that part on that vehicle was reported within six months.</p>
+<div class="key"><span><i style="background:var(--s1)"></i>With open investigations</span><span><i style="background:var(--s2)"></i>Without them</span></div>
+<div id="precision"></div>
+<p class="soft">Lines are 95% intervals from resampling vehicles. One recall can cover many vehicles, so the last column of the table resamples whole groups of the same make and part. Those intervals are wider, and they are the safer ones to go by.</p>
+<p id="pick"></p>
+<div class="wrap"><table id="results"></table></div>
+
+<h2>Three cases</h2>
+<p class="soft">New complaints each month, up to the recall.</p>
+<div id="cases"></div>
+
+<h2>The monthly lists</h2>
+<p>These are unusual rises in complaints. They do not say that a vehicle has a defect.</p>
+<p><label>Method <select id="method"></select></label><label>Month <select id="month"></select></label></p>
+<p class="soft" id="count"></p>
+<div class="wrap"><table id="list"></table></div>
+
+<h2>What this can't tell you</h2>
+<p>Complaint counts depend on how many vehicles were sold, and sales figures aren't in the data. NHTSA has renamed some makes, models and parts in old records, so the files aren't exactly what an analyst saw at the time. Most recalls cover vehicles and parts with no earlier complaint at all, and no method here can see those coming.</p>
+<p class="soft">Source: NHTSA complaint, recall and investigation files, downloaded December 27, 2026.</p>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script>
+const D = window.RADAR, M = D.test.methods, C = D.campaigns.methods;
+const $ = id => document.getElementById(id), pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
+const NAMES = { threshold: "Peer threshold", logistic: "Logistic regression", boosting: "Gradient boosting" };
+const SETS = { with_investigations: "with investigations", without_investigations: "without investigations" };
+const label = k => NAMES[k.split("/")[0]] + ", " + SETS[k.split("/")[1]];
+const day = s => new Date(s + "T00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const mon = s => new Date(s + "T00:00").toLocaleDateString("en-US", { year: "numeric", month: "short" });
+const part = s => s.replaceAll("_", " ");
+function add(parent, tag, attrs = {}, text) {
+  const svg = parent.namespaceURI === "http://www.w3.org/2000/svg" || tag === "svg";
+  const e = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  parent.append(e); return e;
+}
+function tip(e, text) {
+  const show = v => { const t = $("tip"); t.textContent = text; t.style.display = "block";
+    t.style.left = Math.min(v.clientX + 12, innerWidth - 270) + "px"; t.style.top = v.clientY + 14 + "px"; };
+  e.addEventListener("pointermove", show); e.addEventListener("pointerleave", () => $("tip").style.display = "none");
+}
+function row(table, cells, head) {
+  const r = add(table, "tr");
+  cells.forEach(([t, n]) => add(r, head ? "th" : "td", n ? { class: "n" } : {}, t));
+}
+
+const lead = Object.keys(M).sort((a, b) => M[b].precision - M[a].precision)[0], best = M[lead];
+$("answer").textContent = `Only weakly. The best list was right about once in ${Math.round(1 / best.precision)} alerts on years it had not seen, and it caught ${pct(best.recall, 0)} of the recalled vehicle and part pairs it could have.`;
+[[pct(best.precision), `of the best method's alerts came before a recall. Picking at random gets ${pct(D.test.base_rate, 2)}.`],
+ [best.false_alarms_per_correct.toFixed(0), "false alarms for each correct alert"],
+ [best.median_warning_days.toFixed(0) + " days", "typical warning before the recall was reported"]]
+  .forEach(([v, t]) => { const d = add($("tiles"), "div", { class: "tile" }); add(d, "b", {}, v); add(d, "span", {}, t); });
+
+(function precision() {
+  const W = 780, L = 150, R = 60, H = 196, max = .14, x = v => L + (W - L - R) * v / max;
+  const s = add($("precision"), "svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Precision of each method with 95% intervals. The table below holds the same numbers." });
+  for (let v = 0; v <= max + 1e-9; v += .02) {
+    add(s, "line", { x1: x(v), x2: x(v), y1: 6, y2: H - 24, stroke: "var(--line)" });
+    add(s, "text", { x: x(v), y: H - 8, "text-anchor": "middle" }, Math.round(v * 100) + "%");
+  }
+  Object.keys(NAMES).forEach((m, i) => {
+    add(s, "text", { x: 0, y: 40 + i * 54, class: "name" }, NAMES[m]);
+    Object.keys(SETS).forEach((set, j) => {
+      const r = M[m + "/" + set], [a, b] = r.intervals_95.precision, y = 26 + i * 54 + j * 20, color = `var(--s${j + 1})`;
+      add(s, "line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: color, "stroke-width": 2, "stroke-linecap": "round" });
+      add(s, "circle", { cx: x(r.precision), cy: y, r: 5, fill: color, stroke: "var(--bg)", "stroke-width": 2 });
+      add(s, "text", { x: x(b) + 8, y: y + 4 }, pct(r.precision));
+      tip(add(s, "rect", { x: x(a) - 6, y: y - 10, width: x(b) - x(a) + 12, height: 20, fill: "transparent" }),
+        `${label(m + "/" + set)}: ${pct(r.precision)} (${pct(a)} to ${pct(b)})`);
+    });
+  });
+})();
+
+row($("results"), [["Method"], ["Precision", 1], ["Correct of 1,200", 1], ["Share of recalled pairs caught", 1], ["Separate recalls caught", 1], ["Median warning", 1], ["Precision range by make and part", 1]], true);
+Object.keys(M).forEach(k => row($("results"), [[label(k)], [pct(M[k].precision), 1], [M[k].correct, 1], [pct(M[k].recall), 1], [C[k].recalls_caught, 1], [M[k].median_warning_days + " days", 1], [C[k].precision_95_by_make_and_component.map(v => pct(v)).join(" to "), 1]]));
+
+const F = D.frozen, picked = Object.keys(M).sort((a, b) => val(b) - val(a))[0];
+function val(k) { const [m, s] = k.split("/"); return F[m][s].precision; }
+const rank = Object.keys(M).filter(k => M[k].precision > M[picked].precision).length + 1;
+$("pick").textContent = `The order of the methods isn't settled. On the validation years, 2022 to mid-2023, the best was ${label(picked).toLowerCase()}, at ${pct(val(picked))}. On the test years it ranked ${rank} of ${Object.keys(M).length}, at ${pct(M[picked].precision)}.`;
+
+const TITLES = { early: "Caught early", second_try: "Listed twice, right the second time", miss: "Missed" };
+D.cases.forEach(c => {
+  const box = $("cases"); add(box, "h3", {}, `${TITLES[c.kind]}: ${c.vehicle}, ${part(c.component)}`);
+  const by = {}; c.alerts.forEach(([d, l]) => { if (l === lead) by[d] = 1; });
+  const dates = Object.keys(by);
+  add(box, "p", { class: "soft" }, `${c.complaints_before_recall.toLocaleString("en-US")} complaints before recall ${c.recall}, reported ${day(c.recall_on)}. ` +
+    (dates.length ? `On the best method's list on ${dates.map(day).join(" and ")}.` : "It was on no method's list."));
+  const W = 780, H = 170, L = 34, n = c.monthly.length, raw = Math.max(...c.monthly.map(m => m[1])), step = raw > 60 ? 40 : raw > 10 ? 10 : 1, top2 = Math.ceil(raw / step) * step;
+  const bw = (W - L) / n, y = v => H - 24 - (H - 48) * v / top2;
+  const s = add(add(box, "div", { class: "plot" }), "svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Monthly complaints about ${c.vehicle} ${part(c.component)}` });
+  for (let v = 0; v <= top2; v += step) { add(s, "line", { x1: L, x2: W, y1: y(v), y2: y(v), stroke: "var(--line)" }); add(s, "text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v); }
+  c.monthly.forEach(([d, v], i) => {
+    const w = Math.min(20, bw - 6), left = L + i * bw + (bw - w) / 2, h = y(0) - y(v), r = Math.min(4, h);
+    if (v) add(s, "path", { d: `M${left} ${y(0)}V${y(v) + r}q0 ${-r} ${r} ${-r}H${left + w - r}q${r} 0 ${r} ${r}V${y(0)}Z`, fill: "var(--s1)" });
+    if (by[d]) { add(s, "line", { x1: L + i * bw, x2: L + i * bw, y1: 14, y2: y(0), stroke: "var(--soft)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }); add(s, "text", { x: L + i * bw - 4, y: 12, "text-anchor": "middle" }, "Alert"); }
+    if (i % 6 === 0) add(s, "text", i === n - 1 ? { x: W, y: H - 6, "text-anchor": "end" } : { x: left + w / 2, y: H - 6, "text-anchor": "middle" }, mon(d));
+    tip(add(s, "rect", { x: L + i * bw, y: 0, width: bw, height: H - 24, fill: "transparent" }), `${mon(d)}: ${v} new complaint${v === 1 ? "" : "s"}`);
+  });
+});
+
+const method = $("method"), month = $("month");
+Object.keys(D.alerts).forEach(k => add(method, "option", { value: k }, label(k))); method.value = lead;
+Object.keys(D.alerts[lead]).forEach(m => add(month, "option", { value: m }, day(m)));
+function list() {
+  const rows = D.alerts[method.value][month.value], t = $("list"); t.replaceChildren();
+  $("count").textContent = `${rows.filter(r => r[3]).length} of these ${rows.length} came before a recall within six months.`;
+  row(t, [["#", 1], ["Vehicle"], ["Part"], ["New complaints last month", 1], ["Recall within 6 months"]], true);
+  rows.forEach((r, i) => row(t, [[i + 1, 1], [r[0]], [part(r[1])], [r[2], 1], [r[3] ? day(r[3]) : "No"]]));
+}
+method.onchange = month.onchange = list; list();
+</script>
+</body>
+</html>
